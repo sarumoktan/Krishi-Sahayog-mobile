@@ -37,3 +37,25 @@ class OnboardingButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(30),
           ),
         ),
+
+        // Button bhitra text ra arrow dekhaune
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              text,
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+
+            const SizedBox(width: 10),
+
+            const Icon(Icons.arrow_forward),
+          ],
+        ),
+      ),
+    );
+  }
+}
