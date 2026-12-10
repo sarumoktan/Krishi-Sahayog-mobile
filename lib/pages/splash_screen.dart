@@ -1,5 +1,5 @@
-
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:krishi_sahayog/pages/OnboardingPage.dart';
 
@@ -17,22 +17,18 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
 
-    // Wait for 10 seconds before opening Onboarding Page
-    _navigationTimer = Timer(const Duration(seconds: 20), () {
+    _navigationTimer = Timer(const Duration(seconds: 5), () {
       if (!mounted) return;
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const OnboardingPage(),
-        ),
+        MaterialPageRoute(builder: (context) => const OnboardingPage()),
       );
     });
   }
 
   @override
   void dispose() {
-    // Cancel timer when screen is closed
     _navigationTimer?.cancel();
     super.dispose();
   }
@@ -45,21 +41,14 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Center(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
-
-            // Display Krishi Sahayog Logo
             child: Image.asset(
-              'assets/logo.png',
+              'assets/images/logo.png',
               width: 300,
               fit: BoxFit.contain,
-
-              // Display error if logo cannot load
               errorBuilder: (context, error, stackTrace) {
                 return const Text(
                   'Logo could not be loaded!',
-                  style: TextStyle(
-                    color: Colors.red,
-                    fontSize: 18,
-                  ),
+                  style: TextStyle(color: Colors.red, fontSize: 18),
                 );
               },
             ),
