@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:krishi_sahayog/model/user_role_model.dart';
 import 'package:krishi_sahayog/pages/dashboard.dart';
@@ -11,8 +12,11 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final TextEditingController _contactController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _contactController =
+      TextEditingController();
+
+  final TextEditingController _passwordController =
+      TextEditingController();
 
   UserRole _selectedRole = UserRole.buyer;
   bool _obscurePassword = true;
@@ -24,22 +28,28 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
+  // Select user role
   void _onRoleTap(UserRole role) {
-    setState(() {
-      _selectedRole = role;
-    });
+    if (role == UserRole.buyer) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const DashboardPage(),
+        ),
+      );
+    } else {
+      setState(() {
+        _selectedRole = role;
+      });
+    }
   }
 
+  // Forgot password
   void _onForgotPassword() {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Password recovery coming soon.')),
-    );
-  }
-
-  void _onLoginTap() {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => const DashboardPage()),
+      const SnackBar(
+        content: Text('Password recovery coming soon.'),
+      ),
     );
   }
 
@@ -50,8 +60,11 @@ class _LoginPageState extends State<LoginPage> {
 
     return Scaffold(
       backgroundColor: Colors.white,
+
       body: Column(
         children: [
+
+          // Header section
           Container(
             width: double.infinity,
             color: headerGreen,
@@ -70,13 +83,22 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
           ),
+
+          // Login form section
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 24,
+                vertical: 20,
+              ),
+
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+
                   const SizedBox(height: 8),
+
+                  // Logo
                   Center(
                     child: Image.asset(
                       'assets/images/logo.png',
@@ -93,7 +115,10 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 28),
+
+                  // Phone or email
                   const Text(
                     'Phone or email',
                     style: TextStyle(
@@ -102,13 +127,17 @@ class _LoginPageState extends State<LoginPage> {
                       color: Colors.black87,
                     ),
                   ),
+
                   const SizedBox(height: 8),
+
                   TextField(
                     controller: _contactController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
                       hintText: '98xxxxxxxx',
-                      hintStyle: const TextStyle(color: Colors.black38),
+                      hintStyle: const TextStyle(
+                        color: Colors.black38,
+                      ),
                       filled: true,
                       fillColor: fieldFill,
                       contentPadding: const EdgeInsets.symmetric(
@@ -121,7 +150,10 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 18),
+
+                  // Password
                   const Text(
                     'Password',
                     style: TextStyle(
@@ -130,19 +162,25 @@ class _LoginPageState extends State<LoginPage> {
                       color: Colors.black87,
                     ),
                   ),
+
                   const SizedBox(height: 8),
+
                   TextField(
                     controller: _passwordController,
                     obscureText: _obscurePassword,
                     decoration: InputDecoration(
                       hintText: '••••••••',
-                      hintStyle: const TextStyle(color: Colors.black38),
+                      hintStyle: const TextStyle(
+                        color: Colors.black38,
+                      ),
                       filled: true,
                       fillColor: fieldFill,
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 14,
                       ),
+
+                      // Show or hide password
                       suffixIcon: IconButton(
                         icon: Icon(
                           _obscurePassword
@@ -157,30 +195,44 @@ class _LoginPageState extends State<LoginPage> {
                           });
                         },
                       ),
+
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide.none,
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 14),
+
+                  // Continue as and Forgot Password
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
                         'Continue as',
-                        style: TextStyle(fontSize: 14, color: Colors.black87),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.black87,
+                        ),
                       ),
+
                       GestureDetector(
                         onTap: _onForgotPassword,
                         child: const Text(
                           'Forgot Password?',
-                          style: TextStyle(fontSize: 14, color: Colors.black87),
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.black87,
+                          ),
                         ),
                       ),
                     ],
                   ),
+
                   const SizedBox(height: 12),
+
+                  // Role selection
                   ...kLoginRoleOptions.map(
                     (option) => Padding(
                       padding: const EdgeInsets.only(bottom: 12),
@@ -190,27 +242,6 @@ class _LoginPageState extends State<LoginPage> {
                         selectedColor: headerGreen,
                         unselectedColor: option.unselectedColor,
                         onTap: () => _onRoleTap(option.role),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: _onLoginTap,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: headerGreen,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      child: Text(
-                        'Continue as ${_selectedRole.name[0].toUpperCase()}${_selectedRole.name.substring(1)}',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
                       ),
                     ),
                   ),
