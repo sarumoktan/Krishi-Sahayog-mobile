@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:krishi_sahayog/pages/sign_up.dart';
 import 'package:krishi_sahayog/widgets/onboarding_slide.dart';
 import 'package:krishi_sahayog/widgets/onboarding_button.dart';
