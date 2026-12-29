@@ -1,7 +1,7 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:krishi_sahayog/model/user_role_model.dart';
-import 'package:krishi_sahayog/pages/dashboard.dart';
+import 'package:krishi_sahayog/pages/bottom_page/dashboard_page.dart';
 import 'package:krishi_sahayog/widgets/role_option_tile.dart';
 
 class LoginPage extends StatefulWidget {
