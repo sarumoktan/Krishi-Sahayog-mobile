@@ -1,48 +1,45 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:krishi_sahayog/pages/bottom_page/account_page.dart';
 import 'package:krishi_sahayog/pages/bottom_page/chat_page.dart';
 import 'package:krishi_sahayog/pages/bottom_page/home_page.dart';
-import 'package:krishi_sahayog/pages/bottom_page/market_page.dart';
+import 'package:krishi_sahayog/pages/order_page.dart';
 
-import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
-  const new({super.key});
+  const DashboardPage({super.key});
 
   @override
-  State<DashboardPage> createState() => _Dashboard2PageState();
+  State<DashboardPage> createState() => _DashboardPageState();
 }
 
-class _Dashboard2PageState extends State<DashboardPage> {
+class _DashboardPageState extends State<DashboardPage> {
   int _selectedIndex = 0;
-  List<Widget> lstBottomScreen = [
-    const HomePage(),
-    const ChatPage(),
-    const MarketPage(),
-    const AccountPage(),
+
+  final List<Widget> _pages = const [
+    HomePage(),
+    OrderPage(), // or MarketPage() if your UI lives there
+    ChatPage(),
+    AccountPage(),
   ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Krishi Sahayog'), centerTitle: true),
-      body: lstBottomScreen[_selectedIndex],
+      backgroundColor: Colors.white,
+      body: SafeArea(child: _pages[_selectedIndex]),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.calculate), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.circle), label: 'chat'),
-          BottomNavigationBarItem(icon: Icon(Icons.percent), label: 'market'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'account'),
-        ],
-        backgroundColor: const Color.fromARGB(255, 238, 230, 239),
-        selectedItemColor: Colors.white,
-        unselectedItemColor: Colors.black,
         currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+        backgroundColor: const Color(0xFFF2F2F2),
+        selectedItemColor: Colors.black,
+        unselectedItemColor: Colors.black54,
+        onTap: (index) => setState(() => _selectedIndex = index),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), activeIcon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart_outlined), activeIcon: Icon(Icons.shopping_cart), label: 'Order'),
+          BottomNavigationBarItem(icon: Icon(Icons.chat_bubble_outline), activeIcon: Icon(Icons.chat_bubble), label: 'Chat'),
+          BottomNavigationBarItem(icon: Icon(Icons.account_circle_outlined), activeIcon: Icon(Icons.account_circle), label: 'Account'),
+        ],
       ),
     );
   }
