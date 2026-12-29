@@ -1,7 +1,6 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:krishi_sahayog/model/user_role_model.dart';
-import 'package:krishi_sahayog/pages/dashboard.dart';
+import 'package:krishi_sahayog/pages/bottom_page/dashboard_page.dart';
 import 'package:krishi_sahayog/pages/loginPage.dart';
 import 'package:krishi_sahayog/widgets/role_option_tile.dart';
 
@@ -13,14 +12,11 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  final TextEditingController _nameController =
-      TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
 
-  final TextEditingController _contactController =
-      TextEditingController();
+  final TextEditingController _contactController = TextEditingController();
 
-  final TextEditingController _passwordController =
-      TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
   UserRole _selectedRole = UserRole.buyer;
   bool _obscurePassword = true;
@@ -33,14 +29,11 @@ class _SignUpPageState extends State<SignUpPage> {
     super.dispose();
   }
 
-  
   void _onRoleTap(UserRole role) {
     if (role == UserRole.buyer) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const DashboardPage(),
-        ),
+        MaterialPageRoute(builder: (context) => const DashboardPage()),
       );
     } else {
       setState(() {
@@ -53,9 +46,7 @@ class _SignUpPageState extends State<SignUpPage> {
   void _onBackToLogin() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => const LoginPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
     );
   }
 
@@ -69,7 +60,6 @@ class _SignUpPageState extends State<SignUpPage> {
 
       body: Column(
         children: [
-
           // Header section
           Container(
             width: double.infinity,
@@ -93,15 +83,11 @@ class _SignUpPageState extends State<SignUpPage> {
           // Signup form section
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 20,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
 
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-
                   const SizedBox(height: 4),
 
                   // Logo
@@ -141,9 +127,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
                       hintText: 'Enter your full name',
-                      hintStyle: const TextStyle(
-                        color: Colors.black38,
-                      ),
+                      hintStyle: const TextStyle(color: Colors.black38),
                       filled: true,
                       fillColor: fieldFill,
                       contentPadding: const EdgeInsets.symmetric(
@@ -177,9 +161,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
                       hintText: '98xxxxxxxx',
-                      hintStyle: const TextStyle(
-                        color: Colors.black38,
-                      ),
+                      hintStyle: const TextStyle(color: Colors.black38),
                       filled: true,
                       fillColor: fieldFill,
                       contentPadding: const EdgeInsets.symmetric(
@@ -213,9 +195,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     textInputAction: TextInputAction.done,
                     decoration: InputDecoration(
                       hintText: '••••••••',
-                      hintStyle: const TextStyle(
-                        color: Colors.black38,
-                      ),
+                      hintStyle: const TextStyle(color: Colors.black38),
                       filled: true,
                       fillColor: fieldFill,
                       contentPadding: const EdgeInsets.symmetric(
@@ -251,10 +231,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   // Register as
                   const Text(
                     'Register as',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.black87,
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.black87),
                   ),
 
                   const SizedBox(height: 12),
@@ -281,10 +258,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     children: [
                       const Text(
                         'Already have an account? ',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.black87,
-                        ),
+                        style: TextStyle(fontSize: 14, color: Colors.black87),
                       ),
 
                       GestureDetector(
