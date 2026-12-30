@@ -1,3 +1,4 @@
+//every screen ma different different color , font ra button style lekHnu ko saTTa, yo function le SABai screen ma same look dinxa
 import 'package:material_ui/material_ui.dart';
 
 ThemeData getApplicationTheme() {
@@ -6,7 +7,6 @@ ThemeData getApplicationTheme() {
     scaffoldBackgroundColor: Colors.grey[200],
     fontFamily: 'OpenSans Regular',
     elevatedButtonTheme: ElevatedButtonThemeData(
-      //yo theme ma yesto rakhesi, my buttonwidget ma style wala part hataunu parxa
       style: ElevatedButton.styleFrom(
         textStyle: const TextStyle(
           fontSize: 18,
